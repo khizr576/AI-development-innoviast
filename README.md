@@ -19,42 +19,6 @@ By pairing foundational Large Language Models (LLMs) with an aggressive **Enterp
 
 ---
 
-## System Architecture
-
-The following Mermaid diagram details the end-to-end data flow from source code upload to guardrail scrubbing, AST validation, LLM analysis, and executive telemetry reporting.
-
-```mermaid
-flowchart TD
-    subgraph Client ["Client Interface (React + Tailwind)"]
-        A[Developer Input / Multi-File Upload] --> B[Code Audit Workspace]
-        A --> C[Multi-File ZIP Parser]
-    end
-
-    subgraph GuardrailEngine ["Enterprise Guardrail & Hardening Layer"]
-        B --> D{Guardrail Bar Checks}
-        D -->|PII Redactor| E[Scrub Email, IP & Hostnames]
-        D -->|Secret Shield| F[Scrub AWS/JWT/DB Credentials]
-        D -->|Prompt Injection Barrier| G[Sanitize Code Comments]
-        E & F & G --> H[Cleaned Source Code AST]
-    end
-
-    subgraph LLMAuditEngine ["AI Reasoning & Analysis Core"]
-        H --> I[System Prompt v3.2 Enforcement]
-        I --> J[Foundational LLM Inference]
-        J --> K[OWASP & CWE Rule Validator]
-    end
-
-    subgraph OutputTelemetry ["Structured Output & Telemetry"]
-        K --> L[Vulnerability Severity Breakdown]
-        K --> M[Inline Remediation Unified Diffs]
-        K --> N[Executive Admin Telemetry & Recharts]
-        L & M --> O[Developer RLHF Feedback Loop]
-        N --> P[PDF / Markdown / JSON Compliance Export]
-    end
-```
-
----
-
 ## Core Feature Breakdown
 
 | Feature Module | Technical Specification | Business Impact |
